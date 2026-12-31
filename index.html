@@ -2,9 +2,11 @@
 <!--
   ══════════════════════════════════════════════════════════════
   ОДИН ФАЙЛ · ОДНА СТРАНИЦА · ФОРМАТ: СЛУЖЕБНОЕ ДЕЛО НАБЛЮДЕНИЯ
-  Фото объекта подключаются двумя способами:
-  1) Перетащи файлы в панель «фото» сверху (сохранятся в браузере).
-  2) Положи рядом папку img: img.photo1.jpg (кепка/класс), img.photo2.jpg (камуфляж).
+  4 ВИДА ФОТО ОБЪЕКТА РАЗБРОСАНЫ ПО ВСЕМУ САЙТУ:
+  photo1.jpg — кепка / класс · photo2.jpg — камуфляж / служба
+  photo3.jpg — куртка / жест · photo4.jpg — крупный план
+  Код сам ищет их по путям img/photoN.jpg, img.photoN.jpg, photoN.jpg.
+  Можно также перетащить файлы в панель «фото» сверху (сохранятся в браузере).
   Пока фото нет — работает тёмный силуэт с камеры.
   Примечание: реальные трагедии в разделе 02 — настоящие; «участие» объекта
   в них является художественным вымыслом для частного розыгрыша.
@@ -51,8 +53,10 @@ button{font-family:inherit;cursor:pointer}
 #vig{background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.78) 100%)}
 
 /* ── верхняя панель ── */
-#topbar{position:fixed;inset:0 0 auto 0;z-index:70;display:flex;align-items:center;gap:16px;
+#topbar{position:fixed;inset:0 0 auto 0;z-index:70;display:flex;align-items:center;gap:14px;
   padding:9px 18px;background:rgba(6,6,6,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+#topbar .emblem{width:34px;height:34px;border-radius:50%;overflow:hidden;border:1px solid var(--line);flex:0 0 auto;background:#000}
+#topbar .emblem img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.4) brightness(.7)}
 #topbar .case{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 #topbar .case b{color:var(--redbr)}
 #topbar nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
@@ -131,6 +135,12 @@ section{padding:70px 20px;position:relative}
 .cam .xh{left:0;right:0;top:38%;height:1px}
 .cam .xv{top:0;bottom:0;left:50%;width:1px}
 .cam figcaption{font-size:11px;color:var(--dimmer);padding:9px 4px 4px;letter-spacing:.06em}
+.camrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media(max-width:720px){.camrow{grid-template-columns:1fr}}
+.cam.mini{box-shadow:0 0 0 3px #050505,0 12px 30px rgba(0,0,0,.7)}
+.cam.mini img{height:210px;object-position:50% 22%}
+.cam.mini .hud{font-size:9px;letter-spacing:.1em}
+.cam.mini figcaption{font-size:10px}
 #marq{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#0d0d0d}
 #marq .in{display:inline-block;white-space:nowrap;padding:8px 0;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--redbr);animation:marq 40s linear infinite}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -144,6 +154,8 @@ section{padding:70px 20px;position:relative}
 .facecard .cap{text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dimmer);padding-bottom:6px}
 .facecard .silh{margin-top:12px;border:1px solid var(--line);background:#000;overflow:hidden}
 .facecard .silh img{width:100%;height:190px;object-fit:cover;object-position:50% 20%;filter:brightness(.16) contrast(3.2)}
+.facecard .mid{margin-top:12px;border:1px solid var(--line);background:#000;overflow:hidden}
+.facecard .mid img{width:100%;height:190px;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.6) brightness(.65)}
 .facecard .silhcap{font-size:10px;color:var(--dimmer);text-align:center;padding:6px 0 2px;letter-spacing:.1em}
 .ptable{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:22px}
 .ptable td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
@@ -184,7 +196,7 @@ section{padding:70px 20px;position:relative}
 .case p b{color:var(--bone);font-weight:normal}
 .case .wit{margin-top:10px;font-size:13px;color:#7d8f7f;border-left:2px solid #3f6b45;padding-left:10px}
 .case .ev{margin-top:12px;display:flex;gap:12px;align-items:center}
-.case .ev img{width:96px;height:72px;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.6) brightness(.65);border:1px solid var(--line)}
+.case .ev img{width:96px;height:72px;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.6) brightness(.65);border:1px solid var(--line);flex:0 0 auto}
 .case .ev span{font-size:10.5px;color:var(--dimmer);letter-spacing:.1em;text-transform:uppercase}
 .memorial{margin:34px 0 0;border:1px solid var(--line);border-left:3px solid #4a4a4a;background:#0d0d0d;padding:18px 20px;font-size:13px;color:var(--dim);line-height:1.75}
 .memorial b{color:var(--bone);font-weight:normal}
@@ -227,14 +239,33 @@ section{padding:70px 20px;position:relative}
 .f-now img{filter:grayscale(.6) contrast(1.4) brightness(.8);animation:flick 3.4s steps(3) infinite}
 @keyframes flick{0%,92%{opacity:1}94%{opacity:.4}96%{opacity:1}98%{opacity:.6}}
 
+/* ── 05 ФОТОАРХИВ ── */
+#archive{background:#0c0c0c}
+#archive .lead{font-size:13px;color:var(--dim);max-width:780px;margin-bottom:24px;line-height:1.7}
+.wall4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.wall4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wall4{grid-template-columns:1fr}}
+.oblik{background:#000;border:1px solid var(--line);position:relative;overflow:hidden}
+.oblik img{width:100%;height:300px;object-fit:cover;object-position:50% 20%;transition:filter .5s,transform .5s}
+.oblik:hover img{transform:scale(1.04)}
+.oblik .lb{position:absolute;top:8px;left:8px;font-family:var(--f-head);font-size:11px;letter-spacing:.2em;color:#0a0a0a;background:var(--bone);padding:2px 8px;z-index:2}
+.oblik figcaption{font-size:11px;color:var(--dimmer);padding:9px 10px;border-top:1px solid var(--line);line-height:1.55}
+.o1 img{filter:grayscale(1) contrast(1.5) brightness(.7)}
+.o2 img{filter:grayscale(.4) sepia(.35) contrast(1.3) brightness(.62)}
+.o3 img{filter:contrast(1.8) brightness(.55) saturate(.6)}
+.o4 img{filter:grayscale(1) contrast(2.2) brightness(.75)}
+.oblik .scan2{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px);pointer-events:none}
+
 /* ── фонарик ── */
 #dark{padding:0;background:#000}
-#dark .band{position:relative;min-height:64vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#dark .content{max-width:640px;padding:60px 26px;text-align:center}
-#dark .content h2{font-family:var(--f-hand);font-size:clamp(24px,4vw,40px);color:#d8d2c6;line-height:1.35;font-weight:normal;text-transform:none;letter-spacing:0}
+#dark .band{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#dark .content{max-width:600px;padding:60px 26px;text-align:center;position:relative;z-index:1}
+#dark .content h2{font-family:var(--f-hand);font-size:clamp(24px,4vw,38px);color:#d8d2c6;line-height:1.35;font-weight:normal;text-transform:none;letter-spacing:0}
 #dark .content p{margin-top:18px;font-size:13px;color:#6f6a62;letter-spacing:.08em}
-#dark .cover{position:absolute;inset:0;background:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),rgba(0,0,0,0) 0%,rgba(0,0,0,.96) 62%,#000 100%);pointer-events:none}
-#dark .hintline{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#3c3c3c}
+#dark .lurk{position:absolute;right:7%;top:50%;transform:translateY(-50%) rotate(2deg);width:250px;border:1px solid #1c1c1c;filter:grayscale(1) contrast(1.7) brightness(.55);box-shadow:0 0 40px rgba(0,0,0,.9);z-index:1}
+@media(max-width:720px){#dark .lurk{right:2%;width:170px}}
+#dark .cover{position:absolute;inset:0;background:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),rgba(0,0,0,0) 0%,rgba(0,0,0,.965) 62%,#000 100%);pointer-events:none;z-index:2}
+#dark .hintline{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#3c3c3c;z-index:3}
 
 /* ── подвал ── */
 footer{background:#070707;border-top:1px solid var(--line);padding:34px 20px;text-align:center}
@@ -248,22 +279,26 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
 <div id="grain"></div><div id="scan"></div><div id="vig"></div>
 
 <header id="topbar">
+  <div class="emblem"><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"></div>
   <div class="case">ДЕЛО <b>13-Ы</b> · ВНУТРЕННЕЕ · НЕ ЧИТАТЬ ВСЛУХ</div>
   <nav>
     <a href="#profile">01 Профиль</a>
     <a href="#cases">02 Инциденты</a>
     <a href="#proto">03 Протоколы</a>
     <a href="#evid">04 Улики</a>
+    <a href="#archive">05 Архив</a>
   </nav>
   <span id="clk">00:00:00</span>
   <button id="pshow" type="button" title="Фото объекта">фото</button>
 </header>
 
 <div id="photobar">
-  <b>ФОТО ОБЪЕКТА НЕ ПОДКЛЮЧЕНЫ.</b> Перетащи оба прикреплённых файла в рамки ниже (или кликни по рамке): <b>фото 1</b> — кепка, класс; <b>фото 2</b> — камуфляж, служба. Либо положи их в папку <b>img</b> рядом с сайтом: <b>photo1.jpg</b>, <b>photo2.jpg</b>. До подключения используется кадр с камеры без сигнала.
+  <b>ФОТО ОБЪЕКТА НЕ ПОДКЛЮЧЕНЫ.</b> Перетащи файлы в рамки ниже (или кликни по рамке): <b>фото 1</b> — кепка, класс; <b>фото 2</b> — камуфляж, служба; <b>фото 3</b> — куртка, жест; <b>фото 4</b> — крупный план. Либо положи их рядом с сайтом под именами <b>photo1.jpg … photo4.jpg</b> (код сам найдёт их в корне или в папке img). До подключения используется кадр с камеры без сигнала.
   <div id="dzgrid">
     <label class="dz" id="dz1"><input type="file" accept="image/*" hidden id="f1"><span class="ico">▣</span><b>ФОТО 1 · кепка / класс</b><em>перетащи файл или кликни</em></label>
     <label class="dz" id="dz2"><input type="file" accept="image/*" hidden id="f2"><span class="ico">▣</span><b>ФОТО 2 · камуфляж / служба</b><em>перетащи файл или кликни</em></label>
+    <label class="dz" id="dz3"><input type="file" accept="image/*" hidden id="f3"><span class="ico">▣</span><b>ФОТО 3 · куртка / жест</b><em>перетащи файл или кликни</em></label>
+    <label class="dz" id="dz4"><input type="file" accept="image/*" hidden id="f4"><span class="ico">▣</span><b>ФОТО 4 · крупный план</b><em>перетащи файл или кликни</em></label>
   </div>
   <div id="pbar"><span id="pstat"></span><button id="preset" type="button">стереть фото</button></div>
 </div>
@@ -271,32 +306,51 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
 <main>
 <!-- ═══ HERO ═══ -->
 <section id="hero">
-  <div class="wrap grid">
-    <div>
-      <div class="kick">группа наблюдения «Ы» · составлено <span id="today"></span> · последний инцидент: сегодня</div>
-      <h1>ОН ЗНАЕТ,<br>ЧТО ТЫ <span class="gl" data-t="ЗДЕСЬ">ЗДЕСЬ</span></h1>
-      <div class="sub">Объект не задержан. Объект не установлен. Объект здоровается с соседями, играет на гитаре и улыбается на 0,5 секунды позже, чем нужно. Первое упоминание — 1206 год. Первая фотография, где он не моргает, — 1941-й.</div>
-      <div class="facts">
-        <div>статус: <b>активен</b>. местонахождение: <b>устанавливается</b>. устанавливается с 2019 года.</div>
-        <div>совпадает с приметами: <b>кепка</b> (не снимается), <b>взгляд</b> (не отводится первым), <b>смех</b> (см. образец 03).</div>
-        <div>присутствие в исторических событиях: <b>подтверждено шестью кадрами</b>. см. раздел 02, блок «исторические эпизоды».</div>
-        <div>рекомендация группы: <b>не отвечать на его шутки</b>. он запоминает тех, кто смеётся.</div>
-      </div>
-    </div>
-    <figure class="cam">
-      <div class="tin">
-        <img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="объект, камера 04" onerror="__fb(this)">
-        <div class="sl"></div>
-        <div class="xh"></div><div class="xv"></div>
-        <div class="hud">
-          <span class="tl">CAM 04 · ШКОЛЬНЫЙ КОРПУС</span>
-          <span class="tr"><span class="rec"></span> REC <span id="clk2">00:00:00</span></span>
-          <span class="bl">ДАТА СТЁРТА</span>
-          <span class="br">ОБЪЕКТ ОСВЕДОМЛЁН О КАМЕРЕ</span>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="kick">группа наблюдения «Ы» · составлено <span id="today"></span> · последний инцидент: сегодня</div>
+        <h1>ОН ЗНАЕТ,<br>ЧТО ТЫ <span class="gl" data-t="ЗДЕСЬ">ЗДЕСЬ</span></h1>
+        <div class="sub">Объект не задержан. Объект не установлен. Объект здоровается с соседями, играет на гитаре и улыбается на 0,5 секунды позже, чем нужно. Первое упоминание — 1206 год. Первая фотография, где он не моргает, — 1941-й.</div>
+        <div class="facts">
+          <div>статус: <b>активен</b>. местонахождение: <b>устанавливается</b>. устанавливается с 2019 года.</div>
+          <div>совпадает с приметами: <b>кепка</b> (не снимается), <b>взгляд</b> (не отводится первым), <b>смех</b> (см. образец 03).</div>
+          <div>четыре устойчивых облика: <b>ученик, служащий, гость, крупный план</b>. см. раздел 05.</div>
+          <div>рекомендация группы: <b>не отвечать на его шутки</b>. он запоминает тех, кто смеётся.</div>
         </div>
       </div>
-      <figcaption>кадр 114/∞ · камера в момент съёмки была обесточена. кадр существует.</figcaption>
-    </figure>
+      <figure class="cam">
+        <div class="tin">
+          <img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="объект, камера 04" onerror="__fb(this)">
+          <div class="sl"></div>
+          <div class="xh"></div><div class="xv"></div>
+          <div class="hud">
+            <span class="tl">CAM 04 · ШКОЛЬНЫЙ КОРПУС</span>
+            <span class="tr"><span class="rec"></span> REC <span id="clk2">00:00:00</span></span>
+            <span class="bl">ДАТА СТЁРТА</span>
+            <span class="br">ОБЪЕКТ ОСВЕДОМЛЁН О КАМЕРЕ</span>
+          </div>
+        </div>
+        <figcaption>кадр 114/∞ · камера в момент съёмки была обесточена. кадр существует.</figcaption>
+      </figure>
+    </div>
+    <div class="camrow rev">
+      <figure class="cam mini">
+        <div class="tin"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><div class="sl"></div>
+          <div class="hud"><span class="tl">CAM 01 · ДВОР ЧАСТИ</span><span class="tr"><span class="rec"></span> REC</span></div></div>
+        <figcaption>ночь · объект стоит по стойке смирно один, без строя · строй в это время спал</figcaption>
+      </figure>
+      <figure class="cam mini">
+        <div class="tin"><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><div class="sl"></div>
+          <div class="hud"><span class="tl">CAM 07 · ПОДЪЕЗД</span><span class="tr"><span class="rec"></span> 03:14</span></div></div>
+        <figcaption>объект ответил камере жестом и ушёл в лифт · лифт не вызывался</figcaption>
+      </figure>
+      <figure class="cam mini">
+        <div class="tin"><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><div class="sl"></div>
+          <div class="hud"><span class="tl">CAM 12 · ПУГОВИЦА</span><span class="tr"><span class="rec"></span> REC</span></div></div>
+        <figcaption>крупный план · снято пуговицей · пуговица после съёмки вернулась и застегнулась сама</figcaption>
+      </figure>
+    </div>
   </div>
   <div id="marq" style="position:absolute;left:0;right:0;bottom:0"><div class="in" id="marqin"></div></div>
 </section>
@@ -308,10 +362,12 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
     <div class="cols">
       <aside class="rev">
         <div class="facecard">
-          <div class="med"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="лицо объекта" onerror="__fb(this)"></div>
+          <div class="med"><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="лицо объекта" onerror="__fb(this)"></div>
           <div class="cap">вырезка «только лицо» · для ориентировок · не смотреть в глаза дольше 4 секунд</div>
           <div class="silh"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="силуэт" onerror="__fb(this)"></div>
           <div class="silhcap">силуэт в дверном проёме · проёма не было до ремонта</div>
+          <div class="mid"><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="кадр подъезда" onerror="__fb(this)"></div>
+          <div class="silhcap">кадр подъезда, 03:14 · жест расшифрован как «я знаю, где ты живёшь»</div>
         </div>
       </aside>
       <div>
@@ -364,6 +420,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
         <h3>«Шёпот» · завоевания Чингисхана</h3>
         <p>Летопись Хайр-Хишига описывает «человека из сияющей двери в воздухе», который сказал великому хану одно слово: <b>«потом»</b>. Три похода были перенесены на понедельник. Два писаря получили повышение за красивый почерк — они переписывали его заметки. Мир изменился навсегда; никто не понял, в какой момент. Момент есть на плёнке: плёнки нет.</p>
         <div class="wit">Хайр-Хишиг: «хан улыбался три дня. потом перестал. потом снова начал. мы боялись обоих улыбок».</div>
+        <div class="ev"><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>прорись с миниатюры XIII века · «человек из сияющей двери» · кепка узнаваема · миниатюра сгорела в 1945-м, прорись осталась</span></div>
       </div>
     </article>
 
@@ -373,7 +430,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
         <h3>«Отсчёт» · атака на Пёрл-Харбор</h3>
         <p>Объект зафиксирован на палубе USS Vestal за четыре минуты до первой волны. Стоит без каски, считает вслух. Счёт точен до самолёта, включая вторую волну и то, что вторая будет. На вопрос, откуда он знает, ответил: <b>«в песне столько куплетов»</b>. Песню записать не успели: он пел её про себя.</p>
         <div class="wit">сигнальщик Дж. Миллер: «он не боялся. он отбивал такт. когда всё началось, он перестал — как будто песня кончилась, а не люди».</div>
-        <div class="ev"><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="кадр" onerror="__fb(this)"><span>кадр береговой камеры · объект смотрит не на самолёты, а в камеру · камера была на корабле, которого нет в списках</span></div>
+        <div class="ev"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>кадр береговой камеры · объект смотрит не на самолёты, а в камеру · камера была на корабле, которого нет в списках</span></div>
       </div>
     </article>
 
@@ -392,6 +449,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
         <h3>«Смена» · Чернобыль</h3>
         <p>Объект вошёл в щитовую четвёртого энергоблока за 40 секунд до аварии и вышел через 40 секунд после. В журнале смены его почерком: <b>«проверил. всё лежит, где я положил»</b>. У него IV группа допуска до 1000 В. Блок был не 1000 В. Он это знал: перчатки на нём были свои, монтажные, — и остались сухими.</p>
         <div class="wit">оператор Б., показание 1996 г., затем отказ от показаний: «он похлопал щиток по корпусу, как по плечу. щиток был тёплый. я — нет».</div>
+        <div class="ev"><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>фото с пропуска на ЧАЭС, апрель 1986 · пропуск действовал до 2026 года · никто не продлевал</span></div>
       </div>
     </article>
 
@@ -401,6 +459,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
         <h3>«Билет» · 11 сентября</h3>
         <p>Объект сдал свой билет на утренний рейс в марте 2001-го, без объяснения причин. Утром 10 сентября долго стоял у окна, выходящего на восток, затем нарисовал портрет незнакомой женщины. Позже её нашли в списках тех, кто не вышел. Портрет повёрнут к выходу. Он рисовал его так нарочно: <b>«пусть выходит первой»</b>. Кого он не рисует — он не объяснил.</p>
         <div class="wit">из отчёта: «спасает тех, кто нравится. список нравится пополняется без него».</div>
+        <div class="ev"><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>кадр из холла башни, 08:46 · он вышел из кадра за минуту до · камера проводила его поворотом</span></div>
       </div>
     </article>
 
@@ -417,6 +476,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
         <h3>«Темнота»</h3>
         <p>Квартал обесточен без аварии и без заявок. Камера у подстанции зафиксировала объект во дворе: стоит неподвижно, без фонаря. На вопрос следователя «зачем вы были в темноте» ответил: <b>«я знаю, где всё лежит в темноте»</b>. Свет вернулся через 4 минуты после его ухода. Щитовая была заперта изнутри.</p>
         <div class="wit">диспетчер: «он не ломал. он просто стоял, как будто темнота была его смена».</div>
+        <div class="ev"><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>кадр подстанции · объект стоит во дворе без фонаря · кепку видно в полной темноте · это не объяснено</span></div>
       </div>
     </article>
 
@@ -426,6 +486,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
         <h3>«Песня»</h3>
         <p>Выступал с гитарой перед строем. Трое в зале запомнили текст по-разному. Во всех трёх вариантах есть одна и та же строка: <b>«тот, кто стоит за тобой, не дышит»</b>. Объект строку отрицает. Запись выступления изъята: плёнка пуста, но перемотана до конца. Кто-то дослушал.</p>
         <div class="wit">из рапорта: «пел спокойно, в такт. строй стоял в такт. после третьей минуты в такт стоял и я».</div>
+        <div class="ev"><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>крупный план из зала · он поёт строю · губы не совпадают с песней на плёнке · плёнка пуста</span></div>
       </div>
     </article>
 
@@ -434,7 +495,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
       <div>
         <h3>«Портреты»</h3>
         <p>Нарисовал 14 знакомых. Четверо из нарисованных уехали из города в течение года после завершения портрета. Портреты остались у него: «им так лучше». Смотрительница комнаты хранения отмечает: угол поворота головы на листах меняется между посещениями. Замеры изменения не подтвердили. Смотрительница больше не замеряет.</p>
-        <div class="ev"><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="приложение" onerror="__fb(this)"><span>приложение: автопортрет. на оригинале он смотрит влево. на приложении — вправо. приложение не заменяли.</span></div>
+        <div class="ev"><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>объект заметил наружную камеру и ответил ей жестом · жест расшифрован как «я знаю, где ты живёшь» · камера после кадра сгорела</span></div>
       </div>
     </article>
 
@@ -444,15 +505,16 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
         <h3>«Ночной караул»</h3>
         <p>Сослуживец заснул на посту. Проснулся стоя, с ремнём, аккуратно перевязанным чужими руками — «чтобы не мешал». Никто не признался. Камера коридора записала только объект, проходящий мимо с гитарным чехлом. Чехол был <b>на 14 сантиметров длиннее гитары</b>. Гитару он носит с собой всегда. Даже туда, где гитара не нужна. Особенно туда.</p>
         <div class="wit">сослуживец (последнее показание, дальше — отказ): «я не спал. я просто не мог открыть глаза, пока он стоял рядом и тихо считал мои вдохи».</div>
+        <div class="ev"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>кадр коридора части · объект проходит мимо поста с гитарным чехлом · чехол длиннее гитары на 14 см</span></div>
       </div>
     </article>
 
     <article class="case rev">
-      <div class="when"><span class="d">постоянно</span>6 кадров<span class="stamp">не комментируется</span></div>
+      <div class="when"><span class="d">постоянно</span>8 кадров<span class="stamp">не комментируется</span></div>
       <div>
         <h3>«Дубликаты»</h3>
-        <p>Обнаружен на шести фотографиях, сделанных без него. Включая одну с камеры, которая была выключена, и одну плёночную, где плёнка кончилась за два кадра до. В деле лежат две бумаги от экспертов: первая со словом <b>«невозможно»</b>, вторая — со словом <b>«простите»</b>.</p>
-        <div class="ev"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="кадр" onerror="__fb(this)"><span>кадр с выключенной камеры · объект смотрит в объектив · объектив был закрыт крышкой</span></div>
+        <p>Обнаружен на восьми фотографиях, сделанных без него. Включая одну с камеры, которая была выключена, и одну плёночную, где плёнка кончилась за два кадра до. В деле лежат две бумаги от экспертов: первая со словом <b>«невозможно»</b>, вторая — со словом <b>«простите»</b>.</p>
+        <div class="ev"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><span>кадр с выключенной камеры · объект смотрит в объектив · объектив был закрыт крышкой</span></div>
       </div>
     </article>
   </div>
@@ -561,14 +623,30 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
 <!-- ═══ 04 УЛИКИ ═══ -->
 <section id="evid">
   <div class="wrap">
-    <div class="shead rev"><span class="num">04</span><h2>Хранилище улик</h2><span class="note">6 кадров · оригиналы изъяты</span></div>
+    <div class="shead rev"><span class="num">04</span><h2>Хранилище улик</h2><span class="note">8 кадров · оригиналы изъяты</span></div>
     <div class="grid">
       <figure class="frame f-neg rev"><span class="tag">кадр 1</span><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>негатив с плёнки, которая кончилась за два кадра до. объект стоит там, где плёнки уже не было.</figcaption></figure>
       <figure class="frame f-therm rev"><span class="tag">кадр 2</span><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>тепловизор. левая рука холоднее на 2,3°. на вопрос он ответил: «рабочая». какая работа — не уточнил.</figcaption></figure>
-      <figure class="frame f-sil rev"><span class="tag">кадр 3</span><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>силуэт в дверном проёме подъезда. проёма не существовало до ремонта 2020 года. ремонт делал он.</figcaption></figure>
-      <figure class="frame f-xray rev"><span class="tag">кадр 4</span><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>просвет гитарного чехла. содержимое не совпадает с декларацией на 14 см. декларацию подписал он же.</figcaption></figure>
+      <figure class="frame f-sil rev"><span class="tag">кадр 3</span><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>силуэт в дверном проёме подъезда. проёма не существовало до ремонта 2020 года. ремонт делал он.</figcaption></figure>
+      <figure class="frame f-xray rev"><span class="tag">кадр 4</span><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>рентген пуговицы со встроенной камерой. внутри пуговицы — его глаз. глаз смотрит наружу, а не внутрь. пуговица застёгнута.</figcaption></figure>
       <figure class="frame f-old rev"><span class="tag">кадр 5</span><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>архив части, строевой смотр. он стоит в строю дважды. оба улыбаются. вторая улыбка — на 0,5 с позже.</figcaption></figure>
       <figure class="frame f-now rev"><span class="tag">кадр 6</span><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>последний кадр. сделан только что. той камерой, с которой ты сейчас читаешь это дело.</figcaption></figure>
+      <figure class="frame f-neg rev"><span class="tag">кадр 7</span><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>объект заметил наружную камеру и ответил ей. жест расшифрован лингвистами отдела как «я знаю, где ты живёшь». камера после этого кадра сгорела.</figcaption></figure>
+      <figure class="frame f-now rev"><span class="tag">кадр 8</span><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>крупный план. снято с сорока сантиметров камерой, спрятанной в пуговице. он нашёл её за шесть секунд и позировал сам. дольше четырёх секунд не смотреть.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 ФОТОАРХИВ ═══ -->
+<section id="archive">
+  <div class="wrap">
+    <div class="shead rev"><span class="num">05</span><h2>Фотоархив наблюдателя</h2><span class="note">4 облика · один объект</span></div>
+    <p class="lead rev">Отдел собрал четыре устойчивых облика объекта. Одежда меняется, кепка — нет. В двух обликах кепки нет, и это хуже: значит, он её для кого-то снял. Все четыре сняты в разных годах. Разница между годами — ноль дней.</p>
+    <div class="wall4">
+      <figure class="oblik o1 rev"><span class="lb">ОБЛИК А</span><div class="scan2"></div><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>«ученик». школьный корпус, дата стёрта. бабочка застёгнута на все пуговицы. одноклассники не помнят, чтобы он учился здесь. помнят, что он стоял.</figcaption></figure>
+      <figure class="oblik o2 rev"><span class="lb">ОБЛИК Б</span><div class="scan2"></div><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>«служащий». форма, которой нет в табеле. на фото он единственный, кто смотрит в камеру: остальные смотрят на него.</figcaption></figure>
+      <figure class="oblik o3 rev"><span class="lb">ОБЛИК В</span><div class="scan2"></div><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>«гость». снят камерой подъезда в 03:14. жилец этой квартиры не звонил ему и не ждал. жест на кадре — ответ на вспышку.</figcaption></figure>
+      <figure class="oblik o4 rev"><span class="lb">ОБЛИК Г</span><div class="scan2"></div><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>«крупный план». сорок сантиметров. снято пуговицей. пуговица после съёмки вернулась на пиджак сама и застегнулась.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -580,8 +658,9 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
       <h2>Он не любит свет. Поэтому мы держим его выключенным.<br>Поводи курсором — и поймёшь, почему мы не ищем его в темноте.<br>Мы его там уже нашли. Он сказал: «я знаю, где всё лежит».</h2>
       <p>проверь дверь. он открывает её с улыбкой и своим ключом. ключ всегда свой.</p>
     </div>
+    <img class="lurk" data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)">
     <div class="cover" id="cover"></div>
-    <div class="hintline">зона без освещения · движение курсора = фонарь наблюдателя</div>
+    <div class="hintline">зона без освещения · фонарь наблюдателя · он где-то здесь · найди его сам</div>
   </div>
 </section>
 </main>
@@ -606,11 +685,11 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   document.getElementById('today').textContent = new Date().toLocaleDateString('ru-RU');
 
   /* ── бегущая строка ── */
-  var mtxt = 'объект опасен · он был там до того, как ты родился · он продал свой билет в марте · не моргает на фотографиях · появляется в кадрах выключенных камер · знает, где всё лежит в темноте · поёт себе под нос · не читай это вслух · он уже за левым плечом · ';
+  var mtxt = 'объект опасен · четыре облика — один объект · он был там до того, как ты родился · он продал свой билет в марте · не моргает на фотографиях · появляется в кадрах выключенных камер · знает, где всё лежит в темноте · поёт себе под нос · не читай это вслух · он уже за левым плечом · ';
   document.getElementById('marqin').textContent = mtxt + mtxt;
 
-  /* ── фото: хранилище / probe / drag&drop ── */
-  var KEY='otdel-y-dark-v2', store={}, have={1:false,2:false}, force=false;
+  /* ── фото: хранилище / probe по трём путям / drag&drop ── */
+  var KEY='otdel-y-dark-v4', store={}, have={1:false,2:false,3:false,4:false}, force=false;
   try{ store = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
   var bar = document.getElementById('photobar');
   var SVGD = 'data:image/svg+xml;utf8,' + encodeURIComponent(window.FB_SVG);
@@ -622,7 +701,8 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   }
   function stat(){
     document.getElementById('pstat').textContent =
-      'фото 1: '+(have[1]?'в деле':'ожидает')+' · фото 2: '+(have[2]?'в деле':'ожидает');
+      'фото 1: '+(have[1]?'в деле':'ожидает')+' · фото 2: '+(have[2]?'в деле':'ожидает')+
+      ' · фото 3: '+(have[3]?'в деле':'ожидает')+' · фото 4: '+(have[4]?'в деле':'ожидает');
   }
   function setAll(p, src, ok){
     document.querySelectorAll('img[data-p="'+p+'"]').forEach(function(im){
@@ -636,10 +716,16 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   window.__photoMiss = function(p){ if(p && have[p]){ have[p]=false; stat(); sync(); } };
   function resolve(p){
     if(store[p]){ setAll(p, store[p], true); return; }
-    var pr = new Image();
-    pr.onload = function(){ setAll(p,'img/photo'+p+'.jpg',true); };
-    pr.onerror = function(){ setAll(p,SVGD,false); };
-    pr.src = 'img/photo'+p+'.jpg';
+    var paths=['img/photo'+p+'.jpg','img.photo'+p+'.jpg','photo'+p+'.jpg'];
+    var i=0;
+    (function next(){
+      if(i>=paths.length){ setAll(p,SVGD,false); return; }
+      var path=paths[i++];
+      var pr=new Image();
+      pr.onload=function(){ setAll(p,path,true); };
+      pr.onerror=next;
+      pr.src=path;
+    })();
   }
   function toData(file, cb){
     var fr = new FileReader();
@@ -661,8 +747,9 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
     if(!file || !/^image\//.test(file.type)) return;
     toData(file,function(d){ store[p]=d; save(); setAll(p,d,true); });
   }
-  [1,2].forEach(function(p){
+  [1,2,3,4].forEach(function(p){
     var dz=document.getElementById('dz'+p), fi=document.getElementById('f'+p);
+    if(!dz||!fi) return;
     fi.addEventListener('change',function(){ attach(p,fi.files[0]); fi.value=''; });
     dz.addEventListener('dragover',function(e){ e.preventDefault(); dz.classList.add('drag'); });
     dz.addEventListener('dragleave',function(){ dz.classList.remove('drag'); });
@@ -670,7 +757,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   });
   document.getElementById('preset').addEventListener('click',function(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); });
   document.getElementById('pshow').addEventListener('click',function(){ force=!force; sync(); });
-  resolve(1); resolve(2); stat(); sync();
+  resolve(1); resolve(2); resolve(3); resolve(4); stat(); sync();
 
   /* ── появление блоков ── */
   var io = new IntersectionObserver(function(es){
