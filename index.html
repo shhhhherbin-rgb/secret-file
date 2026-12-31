@@ -2,9 +2,10 @@
 <!--
   ══════════════════════════════════════════════════════════════
   ОДИН ФАЙЛ · ОДНА СТРАНИЦА · ФОРМАТ: СЛУЖЕБНОЕ ДЕЛО НАБЛЮДЕНИЯ
-  Фото объекта подключаются двумя способами:
-  1) Перетащи файлы в панель «фото» сверху (сохранятся в браузере).
-  2) Положи рядом папку img: img.photo1.jpg (кепка/класс), img.photo2.jpg (камуфляж).
+  Фото объекта: photo1.jpg (кепка), photo2.jpg (камуфляж),
+  photo3.jpg (куртка, жест), photo4.jpg (крупный план).
+  Код сам ищет их по путям img/photoN.jpg, img.photoN.jpg, photoN.jpg.
+  Можно также перетащить файлы в панель «фото» сверху (сохранятся в браузере).
   Пока фото нет — работает тёмный силуэт с камеры.
   Примечание: реальные трагедии в разделе 02 — настоящие; «участие» объекта
   в них является художественным вымыслом для частного розыгрыша.
@@ -260,10 +261,12 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
 </header>
 
 <div id="photobar">
-  <b>ФОТО ОБЪЕКТА НЕ ПОДКЛЮЧЕНЫ.</b> Перетащи оба прикреплённых файла в рамки ниже (или кликни по рамке): <b>фото 1</b> — кепка, класс; <b>фото 2</b> — камуфляж, служба. Либо положи их в папку <b>img</b> рядом с сайтом: <b>photo1.jpg</b>, <b>photo2.jpg</b>. До подключения используется кадр с камеры без сигнала.
+  <b>ФОТО ОБЪЕКТА НЕ ПОДКЛЮЧЕНЫ.</b> Перетащи файлы в рамки ниже (или кликни по рамке): <b>фото 1</b> — кепка, класс; <b>фото 2</b> — камуфляж, служба; <b>фото 3</b> — куртка, жест; <b>фото 4</b> — крупный план. Либо положи их рядом с сайтом под именами <b>photo1.jpg … photo4.jpg</b> (код сам найдёт их в корне или в папке img). До подключения используется кадр с камеры без сигнала.
   <div id="dzgrid">
     <label class="dz" id="dz1"><input type="file" accept="image/*" hidden id="f1"><span class="ico">▣</span><b>ФОТО 1 · кепка / класс</b><em>перетащи файл или кликни</em></label>
     <label class="dz" id="dz2"><input type="file" accept="image/*" hidden id="f2"><span class="ico">▣</span><b>ФОТО 2 · камуфляж / служба</b><em>перетащи файл или кликни</em></label>
+    <label class="dz" id="dz3"><input type="file" accept="image/*" hidden id="f3"><span class="ico">▣</span><b>ФОТО 3 · куртка / жест</b><em>перетащи файл или кликни</em></label>
+    <label class="dz" id="dz4"><input type="file" accept="image/*" hidden id="f4"><span class="ico">▣</span><b>ФОТО 4 · крупный план</b><em>перетащи файл или кликни</em></label>
   </div>
   <div id="pbar"><span id="pstat"></span><button id="preset" type="button">стереть фото</button></div>
 </div>
@@ -308,7 +311,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
     <div class="cols">
       <aside class="rev">
         <div class="facecard">
-          <div class="med"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="лицо объекта" onerror="__fb(this)"></div>
+          <div class="med"><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="лицо объекта" onerror="__fb(this)"></div>
           <div class="cap">вырезка «только лицо» · для ориентировок · не смотреть в глаза дольше 4 секунд</div>
           <div class="silh"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="силуэт" onerror="__fb(this)"></div>
           <div class="silhcap">силуэт в дверном проёме · проёма не было до ремонта</div>
@@ -434,7 +437,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
       <div>
         <h3>«Портреты»</h3>
         <p>Нарисовал 14 знакомых. Четверо из нарисованных уехали из города в течение года после завершения портрета. Портреты остались у него: «им так лучше». Смотрительница комнаты хранения отмечает: угол поворота головы на листах меняется между посещениями. Замеры изменения не подтвердили. Смотрительница больше не замеряет.</p>
-        <div class="ev"><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="приложение" onerror="__fb(this)"><span>приложение: автопортрет. на оригинале он смотрит влево. на приложении — вправо. приложение не заменяли.</span></div>
+        <div class="ev"><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="приложение" onerror="__fb(this)"><span>приложение: объект заметил наружную камеру и ответил ей жестом. жест расшифрован как «я знаю, где ты живёшь». камера после кадра сгорела.</span></div>
       </div>
     </article>
 
@@ -448,10 +451,10 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
     </article>
 
     <article class="case rev">
-      <div class="when"><span class="d">постоянно</span>6 кадров<span class="stamp">не комментируется</span></div>
+      <div class="when"><span class="d">постоянно</span>8 кадров<span class="stamp">не комментируется</span></div>
       <div>
         <h3>«Дубликаты»</h3>
-        <p>Обнаружен на шести фотографиях, сделанных без него. Включая одну с камеры, которая была выключена, и одну плёночную, где плёнка кончилась за два кадра до. В деле лежат две бумаги от экспертов: первая со словом <b>«невозможно»</b>, вторая — со словом <b>«простите»</b>.</p>
+        <p>Обнаружен на восьми фотографиях, сделанных без него. Включая одну с камеры, которая была выключена, и одну плёночную, где плёнка кончилась за два кадра до. В деле лежат две бумаги от экспертов: первая со словом <b>«невозможно»</b>, вторая — со словом <b>«простите»</b>.</p>
         <div class="ev"><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="кадр" onerror="__fb(this)"><span>кадр с выключенной камеры · объект смотрит в объектив · объектив был закрыт крышкой</span></div>
       </div>
     </article>
@@ -561,7 +564,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
 <!-- ═══ 04 УЛИКИ ═══ -->
 <section id="evid">
   <div class="wrap">
-    <div class="shead rev"><span class="num">04</span><h2>Хранилище улик</h2><span class="note">6 кадров · оригиналы изъяты</span></div>
+    <div class="shead rev"><span class="num">04</span><h2>Хранилище улик</h2><span class="note">8 кадров · оригиналы изъяты</span></div>
     <div class="grid">
       <figure class="frame f-neg rev"><span class="tag">кадр 1</span><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>негатив с плёнки, которая кончилась за два кадра до. объект стоит там, где плёнки уже не было.</figcaption></figure>
       <figure class="frame f-therm rev"><span class="tag">кадр 2</span><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>тепловизор. левая рука холоднее на 2,3°. на вопрос он ответил: «рабочая». какая работа — не уточнил.</figcaption></figure>
@@ -569,6 +572,8 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
       <figure class="frame f-xray rev"><span class="tag">кадр 4</span><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>просвет гитарного чехла. содержимое не совпадает с декларацией на 14 см. декларацию подписал он же.</figcaption></figure>
       <figure class="frame f-old rev"><span class="tag">кадр 5</span><img data-p="2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>архив части, строевой смотр. он стоит в строю дважды. оба улыбаются. вторая улыбка — на 0,5 с позже.</figcaption></figure>
       <figure class="frame f-now rev"><span class="tag">кадр 6</span><img data-p="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>последний кадр. сделан только что. той камерой, с которой ты сейчас читаешь это дело.</figcaption></figure>
+      <figure class="frame f-neg rev"><span class="tag">кадр 7</span><img data-p="3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>объект заметил наружную камеру и ответил ей. жест расшифрован лингвистами отдела как «я знаю, где ты живёшь». камера после этого кадра сгорела.</figcaption></figure>
+      <figure class="frame f-now rev"><span class="tag">кадр 8</span><img data-p="4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" onerror="__fb(this)"><figcaption>крупный план. снято с сорока сантиметров камерой, спрятанной в пуговице. он нашёл её за шесть секунд и позировал сам. дольше четырёх секунд не смотреть.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -609,8 +614,8 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   var mtxt = 'объект опасен · он был там до того, как ты родился · он продал свой билет в марте · не моргает на фотографиях · появляется в кадрах выключенных камер · знает, где всё лежит в темноте · поёт себе под нос · не читай это вслух · он уже за левым плечом · ';
   document.getElementById('marqin').textContent = mtxt + mtxt;
 
-  /* ── фото: хранилище / probe / drag&drop ── */
-  var KEY='otdel-y-dark-v2', store={}, have={1:false,2:false}, force=false;
+  /* ── фото: хранилище / probe по трём путям / drag&drop ── */
+  var KEY='otdel-y-dark-v3', store={}, have={1:false,2:false,3:false,4:false}, force=false;
   try{ store = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
   var bar = document.getElementById('photobar');
   var SVGD = 'data:image/svg+xml;utf8,' + encodeURIComponent(window.FB_SVG);
@@ -622,7 +627,8 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   }
   function stat(){
     document.getElementById('pstat').textContent =
-      'фото 1: '+(have[1]?'в деле':'ожидает')+' · фото 2: '+(have[2]?'в деле':'ожидает');
+      'фото 1: '+(have[1]?'в деле':'ожидает')+' · фото 2: '+(have[2]?'в деле':'ожидает')+
+      ' · фото 3: '+(have[3]?'в деле':'ожидает')+' · фото 4: '+(have[4]?'в деле':'ожидает');
   }
   function setAll(p, src, ok){
     document.querySelectorAll('img[data-p="'+p+'"]').forEach(function(im){
@@ -636,10 +642,16 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   window.__photoMiss = function(p){ if(p && have[p]){ have[p]=false; stat(); sync(); } };
   function resolve(p){
     if(store[p]){ setAll(p, store[p], true); return; }
-    var pr = new Image();
-    pr.onload = function(){ setAll(p,'img/photo'+p+'.jpg',true); };
-    pr.onerror = function(){ setAll(p,SVGD,false); };
-    pr.src = 'img/photo'+p+'.jpg';
+    var paths=['img/photo'+p+'.jpg','img.photo'+p+'.jpg','photo'+p+'.jpg'];
+    var i=0;
+    (function next(){
+      if(i>=paths.length){ setAll(p,SVGD,false); return; }
+      var path=paths[i++];
+      var pr=new Image();
+      pr.onload=function(){ setAll(p,path,true); };
+      pr.onerror=next;
+      pr.src=path;
+    })();
   }
   function toData(file, cb){
     var fr = new FileReader();
@@ -661,8 +673,9 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
     if(!file || !/^image\//.test(file.type)) return;
     toData(file,function(d){ store[p]=d; save(); setAll(p,d,true); });
   }
-  [1,2].forEach(function(p){
+  [1,2,3,4].forEach(function(p){
     var dz=document.getElementById('dz'+p), fi=document.getElementById('f'+p);
+    if(!dz||!fi) return;
     fi.addEventListener('change',function(){ attach(p,fi.files[0]); fi.value=''; });
     dz.addEventListener('dragover',function(e){ e.preventDefault(); dz.classList.add('drag'); });
     dz.addEventListener('dragleave',function(){ dz.classList.remove('drag'); });
@@ -670,7 +683,7 @@ footer .l3{margin-top:16px;font-size:11px;color:var(--dimmer);max-width:680px;ma
   });
   document.getElementById('preset').addEventListener('click',function(){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); });
   document.getElementById('pshow').addEventListener('click',function(){ force=!force; sync(); });
-  resolve(1); resolve(2); stat(); sync();
+  resolve(1); resolve(2); resolve(3); resolve(4); stat(); sync();
 
   /* ── появление блоков ── */
   var io = new IntersectionObserver(function(es){
